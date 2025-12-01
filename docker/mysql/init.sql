@@ -1,0 +1,2 @@
+CREATE DATABASE IF NOT EXISTS msk_db_v2 CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
+

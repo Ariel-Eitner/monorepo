@@ -1,0 +1,35 @@
+{
+	"compilerOptions": {
+		"target": "es2023",
+		"module": "CommonJS",
+		"lib": ["ES2021"],
+		"types": ["node"],
+		"moduleResolution": "node10",
+		"resolveJsonModule": true,
+		"esModuleInterop": true,
+		"allowSyntheticDefaultImports": true,
+		"skipLibCheck": true,
+		"rootDir": ".",
+		"baseUrl": ".",
+		"paths": {
+			"@app/config": ["config/src"],
+			"@apps/*": ["apps/*"],
+			"@config": ["config"],
+			"@config/*": ["config/*"],
+			"@libs/*": ["libs/*"],
+			"@libs/logging": ["libs/logging/src"],
+			"@libs/logging/*": ["libs/logging/src/*"],
+			"@generated/*": ["generated/*", "dist/generated/*"],
+			"@generated/prisma/*": ["generated/prisma/*"]
+		},
+		"strict": true,
+		"noImplicitReturns": true,
+		"noFallthroughCasesInSwitch": true,
+		"sourceMap": true,
+		"experimentalDecorators": true,
+		"emitDecoratorMetadata": true,
+		"forceConsistentCasingInFileNames": true,
+		"useDefineForClassFields": false
+	},
+	"exclude": ["node_modules", "dist"]
+}

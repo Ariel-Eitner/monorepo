@@ -1,0 +1,33 @@
+{
+  "collection": "@nestjs/schematics",
+  "monorepo": true,
+  "projects": {
+    "gateway-https": {
+      "type": "application",
+      "root": "apps/gateway-https",
+      "entryFile": "main",
+      "sourceRoot": "apps/gateway-https/src",
+      "compilerOptions": {
+        "tsConfigPath": "apps/gateway-https/tsconfig.app.json"
+      }
+    },
+    "logging": {
+      "type": "library",
+      "root": "libs/logging",
+      "entryFile": "index",
+      "sourceRoot": "libs/logging/src",
+      "compilerOptions": {
+        "tsConfigPath": "libs/logging/tsconfig.lib.json"
+      }
+    },
+    "reference": {
+      "type": "application",
+      "root": "apps/reference",
+      "entryFile": "main",
+      "sourceRoot": "apps/reference/src",
+      "compilerOptions": {
+        "tsConfigPath": "apps/reference/tsconfig.app.json"
+      }
+    }
+  }
+}

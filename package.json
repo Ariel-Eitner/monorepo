@@ -1,0 +1,57 @@
+{
+	"name": "msk-backend-monorepo-v2",
+	"version": "1.0.0",
+	"description": "",
+	"private": true,
+	"workspaces": [
+		"apps/*",
+		"libs/*"
+	],
+	"main": "index.js",
+	"scripts": {
+		"start:dev:gateway": "nest start gateway-https --watch",
+		"start:dev:reference": "nest start reference --watch",
+		"start:prod:gateway": "nest start gateway-https",
+		"start:prod:reference": "nest start reference",
+		"build:gateway": "nest build gateway-https",
+		"build:reference": "nest build reference",
+		"prisma:generate": "npx prisma generate",
+		"prisma:migrate": "npx prisma migrate dev",
+		"prisma:seed": "tsx ./prisma/seeds/seed.ts",
+		"prisma:refresh": "npm run prisma:generate && npm run prisma:migrate && npm run prisma:seed"
+	},
+	"keywords": [],
+	"author": "",
+	"license": "ISC",
+	"devDependencies": {
+		"@nestjs/cli": "^11.0.12",
+		"@types/express": "^5.0.5",
+		"@types/morgan": "^1.9.10",
+		"@types/node": "^24.10.1",
+		"prisma": "^7.0.1",
+		"ts-loader": "^9.5.4",
+		"ts-node": "^10.9.2",
+		"ts-node-dev": "^2.0.0",
+		"tsx": "^4.20.6",
+		"typescript": "^5.9.3"
+	},
+	"dependencies": {
+		"@grpc/grpc-js": "^1.14.1",
+		"@grpc/proto-loader": "^0.8.0",
+		"@nestjs/common": "^11.1.9",
+		"@nestjs/core": "^11.1.9",
+		"@nestjs/microservices": "^11.1.9",
+		"@nestjs/platform-express": "^11.1.9",
+		"@prisma/adapter-mariadb": "^7.0.1",
+		"@prisma/client": "^7.0.1",
+		"colorette": "^2.0.20",
+		"date-fns": "^4.1.0",
+		"date-fns-tz": "^3.2.0",
+		"dotenv": "^17.2.3",
+		"express": "^5.1.0",
+		"ioredis": "^5.8.2",
+		"morgan": "^1.10.1",
+		"reflect-metadata": "^0.2.2",
+		"rxjs": "^7.8.2"
+	}
+}

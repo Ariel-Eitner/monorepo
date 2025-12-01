@@ -1,0 +1,119 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: msk_v2_mysql
+    command:
+      ['--character-set-server=utf8mb4', '--collation-server=utf8mb4_unicode_ci', '--skip-character-set-client-handshake']
+    env_file:
+      - .env.docker
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DATABASE_PASSWORD}
+      MYSQL_DATABASE: ${DATABASE_NAME}
+      MYSQL_PASSWORD: ${DATABASE_PASSWORD}
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./docker/mysql/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+      - ./docker/mysql/auto_mysql.sh:/usr/local/bin/auto_mysql
+    healthcheck:
+      test: 'mysqladmin ping -h localhost -uroot -p${DATABASE_PASSWORD}'
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+    ports:
+      - '${MYSQL_PORT_EXTERNAL:-3307}:${DATABASE_PORT:-3306}'
+    networks:
+      - internal
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    container_name: msk_redis
+    ports:
+      - '6379:6379'
+    volumes:
+      - redis_data:/data
+    command: ['redis-server', '--appendonly', 'yes']
+    networks:
+      - internal
+
+  prisma_migrator:
+    container_name: prisma_migrator
+    build:
+      context: .
+      dockerfile: ./docker/prisma.migrator.Dockerfile
+
+    env_file:
+      - .env.docker
+
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+    networks:
+      - internal
+    restart: 'no'
+
+  prisma_seeder:
+    container_name: prisma_seeder
+    build:
+      context: .
+      dockerfile: ./docker/prisma.seed.Dockerfile
+    env_file:
+      - .env.docker
+    depends_on:
+      prisma_migrator:
+        condition: service_completed_successfully
+    networks:
+      - internal
+    restart: 'no'
+
+  reference:
+    container_name: msk_v2_reference
+    build:
+      context: .
+      dockerfile: apps/reference/Dockerfile
+    ports:
+      - '${REFERENCE_PORT}:${REFERENCE_PORT}'
+    env_file:
+      - .env.docker
+    networks:
+      - internal
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+    healthcheck:
+      test: ['CMD', 'echo', 'ok']
+      interval: 10s
+      retries: 3
+
+  gateway-https:
+    container_name: msk_v2_gateway-https
+
+    build:
+      context: .
+      dockerfile: apps/gateway-https/Dockerfile
+    ports:
+      - '${GATEWAY_HTTPS_PORT}:${GATEWAY_HTTPS_PORT}'
+    env_file:
+      - .env.docker
+    networks:
+      - internal
+    restart: unless-stopped
+    depends_on:
+      - reference
+
+    healthcheck:
+      test: ['CMD', 'curl', '-f', 'http://localhost:3600/']
+      interval: 10s
+      retries: 5
+      start_period: 10s
+
+networks:
+  internal:
+    driver: bridge
+
+volumes:
+  mysql_data:
+  redis_data:

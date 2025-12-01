@@ -1,0 +1,57 @@
+syntax = "proto3";
+
+package reference;
+
+// Servicio principal de Reference
+service ReferenceService {
+  rpc Ping (Empty) returns (PingResponse);
+  rpc GetCountries (GetCountriesRequest) returns (CountriesResponse);
+  rpc GetCountryByIso (GetCountryByIsoRequest) returns (CountryResponse);
+  rpc GetCategories(Empty) returns (CategoriesResponse);
+}
+
+
+message Empty {}
+
+// Requests
+message GetCountriesRequest {
+  bool includeProvinces = 1;
+}
+message GetCountryByIsoRequest {
+  string iso = 1;
+}
+message CountryResponse {
+  Country country = 1;
+}
+
+// Responses
+message CountriesResponse {
+  repeated Country countries = 1;
+}
+
+message PingResponse {
+  string message = 1;
+}
+
+message Country {
+  int32 id = 1;
+  string iso = 2;
+  string name = 3;
+  bool active = 4;
+  repeated Province provinces = 5;
+}
+
+message Province {
+  int32 id = 1;
+  string name = 2;
+}
+
+message Category {
+  int32 id = 1;
+  string slug = 2;
+  string name = 3;
+}
+
+message CategoriesResponse {
+  repeated Category items = 1;
+}
